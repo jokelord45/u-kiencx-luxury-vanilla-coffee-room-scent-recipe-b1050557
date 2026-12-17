@@ -18,8 +18,9 @@ Scent: warm espresso folded into vanilla custard, caramel and orange — plush, 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 800, len(ENTRY)
     assert ENTRY.strip()
-    for needed in ("500 ml", "vanilla", "coffee", "Scent:"):
-        assert needed in ENTRY
+    for needed in ("500 ml", "vanilla", "coffee", "Scent:", "never a boil",
+                   "do not apply to skin"):
+        assert needed in ENTRY, needed
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
